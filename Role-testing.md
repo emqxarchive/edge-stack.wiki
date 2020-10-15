@@ -2,11 +2,27 @@
 
 **准备：**
 
-下载与安装 docker & docker-compose，按照 [edge-stack](https://github.com/emqx/edge-stack) 中的步骤完成 Neuron，Edge，Kuiper 和 TDengine 的安装。
+下载与安装 docker & docker-compose，按照 [edge-stack](https://github.com/emqx/edge-stack)，developer-scripts/readme.md 中的步骤运行脚本。
+
+```bash
+cd developer-scripts/
+bash run.sh
+```
+
+运行之后，将完成：
+
+* Manager, Kuiper, Neuron, EMQX edge, TDEngine, Grafana的安装
+* Manager中自动添加好Kuiper，Neuron，EMQX edge的本地节点
+* Kuiper安装好TDEngine sink插件
+* TDEngine创建数据库db及表t
+  ```sql
+  create table t (ts timestamp, temperature int, humidity int);
+  ```
+* Grafana安装好TDengine插件，创建好TDEngine数据源，并创建好TDEngine的Dashboard。其query为 `select ts, temperature from db.t`
 
 ### 基本功能测试
 
-1. 打开管理控制台 http://localhost:9081，以 admin/public 登录
+1. 打开管理控制台 http://localhost:9082，以 admin/public 登录
 2. 确认以下 3 个节点已经被加入至节点列表中
    - Neuron
    - Edge
@@ -14,8 +30,7 @@
 3. 点击对应的节点，确认无需输入用户名与密码就可以打开相关的控制台链接
 4. 点击 Neuron 节点，并执行以下操作：
    - 通过界面配置，完成数据采集点设置 (TODO: 余仕帆完成详细步骤)
-5. TDengine 配置 - 此步骤是否需要？
-   - 创建数据库和表格
+5. TDengine: 确认数据库db和表格t已创建
 6. 点击 Kuiper 节点，并执行以下操作：
    - 查看对应的流 `neuron` 已经被创建
    - 创建并执行规则
